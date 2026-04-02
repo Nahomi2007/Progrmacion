@@ -11,6 +11,8 @@ public class Ventana {
     private JButton btnListar;
     private JTextArea txtListarTodos;
     private JPanel panel;
+    private JButton btnLikes;
+    private JButton btnRes;
     Pila pila1 = new Pila();
 
     public Ventana() {
@@ -59,6 +61,33 @@ public class Ventana {
             }
         });
 
+        btnLikes.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                txtListarTodos.setText(pila1.listarTodos());
+                try {
+                    pila1.peek().aumentarLikes();
+
+
+                }catch (Exception ex ){
+                    JOptionPane.showMessageDialog(null,ex.getMessage());
+                }
+            }
+        });
+
+        btnRes.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                txtListarTodos.setText(pila1.listarTodos());
+                try {
+                    pila1.peek().restarLikes();
+
+
+                }catch (Exception ex ){
+                    JOptionPane.showMessageDialog(null,ex.getMessage());
+                }
+            }
+        });
     }
 
     public static void main(String[] args) {
